@@ -13,8 +13,8 @@ Section 4.3 of the paper discusses how unifying local and remote computing would
 The term "microservices" has emerged as a way to refer to a particular approach to designing software systems in which small, independently deployable services communicate over a network, via well-defined published interfaces.  (Actually, "microservices" can mean [many things](https://martinfowler.com/articles/microservices.html), but this definition will do for now.)  Do you think that the microservices approach suffers from the problem of "making local computing as complex as distributed computing" that the paper warned of in 1994?  If so, are there advantages of the microservices approach that offset this added complexity?
 
 #### Discussion summary for Q1
+As long as the interface is good enough, the microservice architecture paradigm allows local computing to remain relatively simple, and allows architecture engineers to abstract the problems of distributed systems away behind an interface.
 
-...
 
 ### Q2
 
@@ -23,8 +23,7 @@ Elsewhere in section 4.3, when discussing the need for distributed applications 
 Based on your experience and intuition, how would you characterize the differences between shared-memory multi-threaded programming and distributed programming?  Do you agree with Waldo et al. that "there is no real source of indeterminacy" in single-machine, shared-memory multi-threaded programming, and that it is possible for the programmer to have "complete control over invocation order when desired"?  (Let's assume that "indeterminacy" is a synonym for "nondeterminism", and that the kind of nondeterminism we are talking about is _schedule nondeterminism_, that is, nondeterminism in the order in which operations are executed, as opposed to other kinds of nondeterminism, for instance, the intentional nondeterminism of a random number generator.)
 
 #### Discussion summary for Q2
-
-...
+We disagree with Waldo, and there are some sources of indeterminacy in a single machine, such as thread scheduling within a process, and the kernel. The sources of indeterminacy in a distributed system are more complex and virtually unavoidable, such as latency and partial failure.  
 
 ### Q3
 
@@ -34,7 +33,9 @@ In the paper titled [“End-To-End Arguments in System Design” by Saltzer et a
 
 #### Discussion summary for Q3
 
-...
+The assenting argument: The E2E principle says network features should be handled by the application, in the same way Waldo says that the differences between local and remote objects should be made aware to the application programmer. The consideration of local versus remote computing makes the majority of the work be done inherently at the ends of the network, which means that Waldo agrees with the principle.
+The dissenting argument: A point of disagreement between the two arguments can be that Waldo leaves it to application programmers to decide when to use remote or local objects rather than mandating everything to be implemented at the node level.
+
 
 ## Errata
 
