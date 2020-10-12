@@ -9,7 +9,7 @@
 Lamport says if two events do not causally affect each other, they are concurrent. What if we need to know the true order of some concurrent events in time? Is it possible without the existence of physical clocks?
 
 #### Discussion summary for Q1
-We all agree that we can’t determine the “true order” of concurrent events without the use of physical clocks. There is some progress being made in the direction of using physical clocks in determining the order of events in a distributed system with [Google Spanner](http://muratbuffalo.blogspot.com/2013/07/spanner-googles-globally-distributed_4.html), but it is probabilistic so is not an exact solution to this problem. 
+We all agreed that we can’t determine the “true order” of concurrent events without the use of physical clocks. There is some progress being made in the direction of using physical clocks in determining the order of events in a distributed system with [Google Spanner](http://muratbuffalo.blogspot.com/2013/07/spanner-googles-globally-distributed_4.html), but it is probabilistic so is not an exact solution to this problem. 
 
 ### Q2
 
