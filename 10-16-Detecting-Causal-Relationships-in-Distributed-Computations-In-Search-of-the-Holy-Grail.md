@@ -2,15 +2,13 @@
 
 ## Discussion questions
 
-There are four questions this time, but Q0 is meant to be an easy "warm-up" question.  Don't spend any more than a couple of minutes on it.
-
-### Q0 (warm-up question)
+### Q1
 
 In Figure 1 of the paper, what is the causal history of event `e_33`?  What events are concurrent with `e_33`? What events does `e_33` causally precede?
 
-#### Discussion summary for Q0
+#### Discussion summary for Q1
 
-### Q1
+### Q2
 
 Section 1.2 of the paper says: 
 
@@ -20,15 +18,15 @@ Here, Schwarz and Mattern are using the word "consistency" to refer to the notio
 
 With your group, brainstorm ways in which you've heard the term "consistency" used in discussions of distributed systems, and what it means in those contexts (or, if you're not sure, what you *think* it  might mean).  Afterward, as a group, we'll try to sort out and nail down all of these distinct meanings.
 
-#### Discussion summary for Q1
-
-### Q2
-
 #### Discussion summary for Q2
 
 ### Q3
 
-#### Discussion summary for Q2
+*(Contributed by [@abhay3010](https://github.com/abhay3010))*
+
+The paper mentions, "In distributed protocols, the relaxation of unnecessary synchronization constraints may permit a higher degree of concurrency; a minimum requirement for synchronization is that the causal order of events is respected." The paper goes on to elaborate that communication protocols that enforce causal order use this idea. Under what conditions does enforcing this minimum requirement (of respecting causal order) allow us to exploit a higher degree of concurrency? Also, under what circumstances is the enforcement of this minimum requirement not sufficient, and further synchronization constraints are required?
+
+#### Discussion summary for Q3
 
 ## Errata
 
