@@ -7,6 +7,7 @@
 In Figure 1 of the paper, what is the causal history of event `e_33`?  What events are concurrent with `e_33`? What events does `e_33` causally precede?
 
 #### Discussion summary for Q1
+The causal history of E33 would be E31 (0,0,1) , E32(0,0,2). All other events were concurrent with E33. There were no preceding causal events.
 
 ### Q2
 
@@ -19,6 +20,14 @@ Here, Schwarz and Mattern are using the word "consistency" to refer to the notio
 With your group, brainstorm ways in which you've heard the term "consistency" used in discussions of distributed systems, and what it means in those contexts (or, if you're not sure, what you *think* it  might mean).  Afterward, as a group, we'll try to sort out and nail down all of these distinct meanings.
 
 #### Discussion summary for Q2
+Types of Consistency our groups found:
+1.Strong Consistency and Weak Consistency
+2.Causal Consistency and FIFO Consistency(Safety Properties)
+3.Eventual Consistency(Liveness Property)
+4.Consistent Global Snapshots
+5.ACID (C in ACID)
+6.Consistent Hashing:Rebalancing consistent replica sets
+
 
 ### Q3
 
@@ -27,7 +36,7 @@ With your group, brainstorm ways in which you've heard the term "consistency" us
 The paper mentions, "In distributed protocols, the relaxation of unnecessary synchronization constraints may permit a higher degree of concurrency; a minimum requirement for synchronization is that the causal order of events is respected." The paper goes on to elaborate that communication protocols that enforce causal order use this idea. Under what conditions does enforcing this minimum requirement (of respecting causal order) allow us to exploit a higher degree of concurrency? Also, under what circumstances is the enforcement of this minimum requirement not sufficient, and further synchronization constraints are required?
 
 #### Discussion summary for Q3
-
+We believe that you only enforce strict causal ordering if it leads to correct execution of the program. Instead of having a single node work on a task and then go onto another task, if the two tasks are unrelated (concurrent), then it’s more efficient at the system level to distribute that work over the two nodes. When a resource with only a single possible user is required by two processes that otherwise could execute concurrently (i.e. bank account). 
 ## Errata
 
 Running list of typos / issues found in the paper:
