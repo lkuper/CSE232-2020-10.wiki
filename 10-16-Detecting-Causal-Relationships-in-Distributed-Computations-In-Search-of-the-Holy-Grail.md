@@ -7,7 +7,7 @@
 In Figure 1 of the paper, what is the causal history of event `e_33`?  What events are concurrent with `e_33`? What events does `e_33` causally precede?
 
 #### Discussion summary for Q1
-The causal history of E33 would be E31 (0,0,1) , E32(0,0,2). All other events were concurrent with E33. There were no preceding causal events.
+The causal history of 'e_33' would be 'e_31' (0,0,1), 'e_32' (0,0,2). All other events were concurrent with 'e_33'; therefore, the other events do not causally precede 'e_33'. 
 
 ### Q2
 
