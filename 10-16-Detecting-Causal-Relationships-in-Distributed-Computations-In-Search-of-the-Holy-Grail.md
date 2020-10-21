@@ -20,13 +20,33 @@ Here, Schwarz and Mattern are using the word "consistency" to refer to the notio
 With your group, brainstorm ways in which you've heard the term "consistency" used in discussions of distributed systems, and what it means in those contexts (or, if you're not sure, what you *think* it  might mean).  Afterward, as a group, we'll try to sort out and nail down all of these distinct meanings.
 
 #### Discussion summary for Q2
-Types of Consistency our groups found:
-1.Strong Consistency and Weak Consistency
-2.Causal Consistency and FIFO Consistency(Safety Properties)
-3.Eventual Consistency(Liveness Property)
-4.Consistent Global Snapshots
-5.ACID (C in ACID)
-6.Consistent Hashing:Rebalancing consistent replica sets
+Consistency can mean different things when placed in a different context. It usually means nodes in a distributed system holding the same data. Consistency can also mean when every process is running the same code.  
+
+One of the many differentiating factors while choosing which consistency model to use also depends on whether the use case demands the system to be safety/liveness  
+1.Safety Property: A safety property states that something bad will never happen.  
+2.Livesness Property: A liveness property states that something good will eventually happen.  
+
+
+Some  of the popular contexts where this word is used are given below :  
+
+1.Consistency of replicas/nodes: Algorithms for how replicas must agree/disagree across replicas/nodes  
+
+  a. Strong consistency(safety property): The request is guaranteed to return the most recently written value. For the client there should be a notion of 1 copy irrespective of the number of replicas .    
+
+  b. FIFO consistency(safety property): FIFO delivery is needed for this where writes by a single process must be seen in the order in which they are issued. FIFO delivery is subsumed by FIFO consistency.   
+
+  c. Causal Consistency(liveness property): Causal delivery is needed where causally related events must appear in the same order. Causal delivery is subsumed by Causal consistency.   
+
+  d. Eventual Consistency(liveness property) : This model states that when updates stop arriving, replicas will eventually hold the same data.   
+	 
+2.Consistent Global Snapshots  
+Snapshots allow the user to get a global view of the state of the system at a particular point in time.If an event A is caused by event B  and if event B appears in the snapshot,then the cause (i.e event A) must also be in the snapshot.In the context of the paper, the author means using snapshots when they talk about consistency.  
+
+
+3.ACID -C in ACID stands for Consistency which is a notion from the database world.It is related to the internal application-specific notion of correctness where the state of the database must be legal at all times.  
+
+4.Consistent Hashing: When we partition data, we must decide which data goes where.This algorithm is an approach to the data partitioning problem where the rebalancing  of data when nodes arrive/leave the system  is very efficient  
+
 
 
 ### Q3
