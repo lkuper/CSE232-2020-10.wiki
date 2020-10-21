@@ -24,7 +24,7 @@ Consistency can mean different things when placed in a different context. It usu
 
 One of the many differentiating factors while choosing which consistency model to use also depends on whether the use case demands the system to be safety/liveness  
 1.Safety Property: A safety property states that something bad will never happen.  
-2.Livesness Property: A liveness property states that something good will eventually happen.  
+2.Liveness Property: A liveness property states that something good will eventually happen.  
 
 
 Some  of the popular contexts where this word is used are given below :  
