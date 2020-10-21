@@ -7,7 +7,7 @@
 In Figure 1 of the paper, what is the causal history of event `e_33`?  What events are concurrent with `e_33`? What events does `e_33` causally precede?
 
 #### Discussion summary for Q1
-The causal history of E33 would be E31 (0,0,1) , E32(0,0,2). All other events were concurrent with E33. There were no preceding causal events.
+The causal history of 'e_33' would be 'e_31' (0,0,1), 'e_32' (0,0,2). All other events were concurrent with 'e_33'; therefore, the other events do not causally precede 'e_33'. 
 
 ### Q2
 
@@ -36,7 +36,7 @@ Types of Consistency our groups found:
 The paper mentions, "In distributed protocols, the relaxation of unnecessary synchronization constraints may permit a higher degree of concurrency; a minimum requirement for synchronization is that the causal order of events is respected." The paper goes on to elaborate that communication protocols that enforce causal order use this idea. Under what conditions does enforcing this minimum requirement (of respecting causal order) allow us to exploit a higher degree of concurrency? Also, under what circumstances is the enforcement of this minimum requirement not sufficient, and further synchronization constraints are required?
 
 #### Discussion summary for Q3
-We believe that you only enforce strict causal ordering if it leads to correct execution of the program. Instead of having a single node work on a task and then go onto another task, if the two tasks are unrelated (concurrent), then it’s more efficient at the system level to distribute that work over the two nodes. When a resource with only a single possible user is required by two processes that otherwise could execute concurrently (i.e. bank account). 
+We believe that you only enforce strict causal ordering if a certain execution order for the events under consideration is required for correct result of the program. In terms of exploiting concurrency, instead of having a single node work on a task and then go onto another task, if the two tasks are unrelated (concurrent), then it’s more efficient at the system level to distribute that work over the two nodes. An example of where causal order for execution is not sufficient is where a resource with only a single possible user is required by two processes that otherwise could execute concurrently (i.e. bank account withdrawals by two different processes).
 ## Errata
 
 Running list of typos / issues found in the paper:
