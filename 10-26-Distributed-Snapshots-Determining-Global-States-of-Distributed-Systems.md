@@ -26,8 +26,9 @@ The Chandy-Lamport algorithm assumes that channels are FIFO: messages are receiv
 
 If the snapshot was not FIFO and an application message “crossed over” a marker message, then it would record its own state and would immediately send out a marker message. This would take into account messages on the channel that are being received before they are actually sent. This would cause the snapshot to be causally inconsistent. If a marker message is the first message to be delivered but it comes after at least one application message, then we would have not recorded the send event of the application message that we are recording the channel. If a marker message is supposed to come last but it comes before the application messages, then we might lose some application messages that came after the marker message because the process would stop recording the state of the channel before other application messages arrive through it.
 
-
-![](https://lh3.googleusercontent.com/pw/ACtC-3evg9Q-pRyEf0CuO7M_LX0fg1pKg3zKX7s-97Uy_M7gR3y6EcAoX81dVQj6PjqObjLlyNACIGitpDoIzCkGwZ0pxE00AMWsL6FeH_duPeyDis1xNQn-jNVA0EGjqNHn7EPWS9QXodDDjFUjya_dJ4_p=w244-h319-no?authuser=0)
+<p align="center">
+  <img src="https://lh3.googleusercontent.com/pw/ACtC-3evg9Q-pRyEf0CuO7M_LX0fg1pKg3zKX7s-97Uy_M7gR3y6EcAoX81dVQj6PjqObjLlyNACIGitpDoIzCkGwZ0pxE00AMWsL6FeH_duPeyDis1xNQn-jNVA0EGjqNHn7EPWS9QXodDDjFUjya_dJ4_p=w244-h319-no?authuser=0"/>
+</p>
 
 In this example, P2 is the initiator and sends the marker message to P1 to start recording on its channel. P1 takes a snapshot which consists of the received application message by event F; however, the marker message is received after this; therefore, this marker message “crosses over” the application message. The final snapshot will have the event D, which is the effect but not the cause i.e event F. This causes the snapshot to be causally inconsistent. 
 
