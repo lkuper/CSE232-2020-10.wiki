@@ -32,7 +32,7 @@ If the channels were not assumed to be FIFO in the Chandy-Lamport algorithm, the
 
 In the example, P2 is the initiator and records its internal state, the received event E, before sending a marker message along its outgoing channel to P1. P2 then starts recording on its incoming channel from P1, and then sends an application message with the send event F. 
 
-P1 receives the application message sent by P2 as event D _before_ P1 receives the marker message from P2. The point at which P1 receives the marker message and records its state is when the cut formed by the snapshot becomes inconsistent. P1 then marks the incoming channel from P2 as empty, and then sends a marker message on its outgoing channel to P2. As visualized in the diagram above, F happens before D, but is not included in the snapshot. This makes the snapshot causally inconsistent, or by the paper's terms "not meaningful". 
+P1 receives the application message sent by P2 as event D _before_ P1 receives the marker message from P2. The point at which P1 receives the marker message and records its state is when the cut formed by the snapshot becomes inconsistent. P1 then marks the incoming channel from P2 as empty, and then sends a marker message on its outgoing channel to P2. P2 receives the marker message on its incoming channel from P1 and records the state of channel as empty, and the algorithm terminates. As visualized in the diagram above, F happens before D, but is not included in the snapshot. This makes the snapshot causally inconsistent, or by the paper's terms "not meaningful". 
 
 
 
