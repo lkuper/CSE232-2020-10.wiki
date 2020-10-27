@@ -40,7 +40,7 @@ P1 receives the application message sent by P2 as event D _before_ P1 receives t
 
 Running list of typos / issues found in the paper:
 
-  * ...
+  * Page 66, line 17: "(2) if e is a channel directed towards p, " should be "(2) if c is a channel directed towards p, "
   
 ## Other
 
