@@ -35,7 +35,7 @@ Some  of the popular contexts where this word is used are given below :
 
   b. FIFO consistency(safety property): FIFO delivery is needed for this where writes by a single process must be seen in the order in which they are issued. FIFO delivery is subsumed by FIFO consistency.   
 
-  c. Causal Consistency(liveness property): Causal delivery is needed where causally related events must appear in the same order. Causal delivery is subsumed by Causal consistency.   
+  c. Causal Consistency(safety property): Causal delivery is needed where causally related events must appear in the same order. Causal delivery is subsumed by Causal consistency.   
 
   d. Eventual Consistency(liveness property) : This model states that when updates stop arriving, replicas will eventually hold the same data.   
 	 
