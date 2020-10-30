@@ -29,7 +29,7 @@ Can you think of an example of a property that is the intersection of two livene
 
 #### Discussion summary for Q2
 
-For this question, an example that was proposed by two groups in the discussion considers two liveness properties:
+An example that was proposed by two groups in the discussion considers two liveness properties:
 
  1) Every message sent is eventually delivered. 
  2) Every process eventually terminates.
@@ -39,7 +39,7 @@ A message received after a process terminates will be a violation of the interse
  1) Eventually every process sets x to 0.
  2) Eventually every process sets x to 1.
 
-If we take the intersection of 1) and 2), both liveness properties can not be true at the same time. And so a generalization of intersecting  liveness properties that itself is not a liveness property arises: 
+If we take the intersection of 1) and 2), both liveness properties can not be true at the same time. A generalization of intersecting  liveness properties that itself is not a liveness property then arises: 
 
  1) After condition C, liveness property P.
  2) After condition C, liveness property Q.
