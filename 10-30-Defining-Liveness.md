@@ -18,7 +18,7 @@ Translate the formal definitions of safety and liveness in the paper into Englis
 #### Discussion summary for Q1
 For the definition of a safety property, translated to English: “P is a safety property if and only if for every execution sigma, if sigma does not satisfy the property P, then there exists some discrete point i in the partial execution sigma sub i, when followed by any execution beta, that does not satisfy the property P.”
 
-For the definition of a liveness property, translated to English: “P is a liveness property if and only ifFor every partial execution alpha, there exists an execution beta following alpha that satisfies the property P.” 
+For the definition of a liveness property, translated to English: “P is a liveness property if and only if for every partial execution alpha, there exists an execution beta following alpha that satisfies the property P.” 
 
 
 ### Q2
@@ -29,12 +29,12 @@ Can you think of an example of a property that is the intersection of two livene
 
 #### Discussion summary for Q2
 
-An example that was proposed by two groups in the discussion considers two liveness properties:
+An example that was proposed by two groups in the discussion considers:
 
- 1) Every message sent is eventually delivered. 
- 2) Every process eventually terminates.
+ 1) Every request gets a response from the server. 
+ 2) The server eventually terminates.
 
-A message received after a process terminates will be a violation of the intersection of 1) and 2) and can be represented in a finite execution. However, property 2) does not necessarily seem to be a liveness property. Lindsey presented a simple example for intersecting liveness properties:
+Which would not have an empty intersection, since 1) would have to include every execution with "no requests", but "no requests" is a safety property. The above can then instead be used as an example of liveness not being closed under intersection. Lindsey presented a simple example for intersecting liveness properties:
 
  1) Eventually every process sets x to 0.
  2) Eventually every process sets x to 1.
@@ -44,7 +44,7 @@ If we take the intersection of 1) and 2), both liveness properties can not be tr
  1) After condition C, liveness property P.
  2) After condition C, liveness property Q.
 
-The intersection of 1) and 2) yields all executions where C does not hold, which is similar to a safety property. 
+Where P and Q themselves are non-intersecting. The intersection of 1) and 2) yields all executions where C does not hold, which is similar to a safety property. 
 
 
 ### Q3
