@@ -29,17 +29,17 @@ Can you think of an example of a property that is the intersection of two livene
 
 #### Discussion summary for Q2
 
-An example that was proposed by two groups in the discussion considers two intersecting liveness properties:
+An example that was proposed by two groups in the discussion considered the intersection of two liveness properties:
 
  1) Every request gets a response from the server. 
  2) The server eventually terminates.
 
-Which would not have an empty intersection, since it would have to include every execution with "no requests", but "no requests" is a safety property. The above can then instead be used as an example of liveness not being closed under intersection. Lindsey presented a simple example for intersecting liveness properties:
+Which at the minimum would yield every execution with "no requests", where "no requests" is a safety property. The above can then be used as an example of liveness not being closed under intersection. Lindsey presented a simple example of intersecting liveness properties:
 
  1) Eventually every process sets x to 0.
  2) Eventually every process sets x to 1.
 
-If we take the intersection of 1) and 2), both liveness properties can not be true at the same time. A generalization of intersecting  liveness properties that itself is not a liveness property then arises: 
+If we take the intersection of 1) and 2), both liveness properties can not be true at the same time. A generalization of an intersection of liveness properties that itself is not a liveness property then arises: 
 
  1) After condition C, liveness property P.
  2) After condition C, liveness property Q.
