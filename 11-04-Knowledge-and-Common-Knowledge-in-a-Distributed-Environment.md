@@ -1,15 +1,23 @@
 # Discussion for: Joseph Y. Halpern and Yoram Moses, "Knowledge and Common Knowledge in a Distributed Environment" (JACM, 1990)
 
-## Errata
-
-Running list of typos / issues found in the paper:
-
-  * ...
-
-## Small group discussion summary
+## Discussion questions
 
 ### Q1
 
+In the "muddy children" problem in this paper, when the father arrives and says, "At least one of you has mud on your head", this provides new useful information to the children, even though they all already knew that at least one of them has mud on their head!  How can this be?  What is another situation (in distributed systems or in real life) where a participant in the system can gain new knowledge by being told a fact they already know?
+
+#### Discussion summary for Q1
+
 ### Q2
 
+In section 3 of the paper, the authors discuss a hierarchy of notions of group knowledge.
+
+Suppose you have a distributed system where process P1 is stuck waiting for a message from process P2, P2 is stuck waiting for a message from process P3, and P3 is stuck waiting for a message from P1.  In what sense (from the hierarchy in section 3) does the group have knowledge of the fact "processes P1, P2, and P3 are deadlocked"?  What if you had a deadlock-detection mechanism by which another process in the system P4 learned of the deadlock?  What if you had a broadcast mechanism by which P4 could announce the deadlock to P1, P2, and P3?  At that point, would "processes P1, P2, and P3 are deadlocked" be common knowledge?
+
+#### Discussion summary for Q2
+
 ### Q3
+
+Halpern and Moses write, "Knowledge is just the dual of possibility".  What does this mean?  Discuss with your group.
+
+#### Discussion summary for Q3
