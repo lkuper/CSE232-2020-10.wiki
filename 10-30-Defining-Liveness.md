@@ -29,7 +29,7 @@ Can you think of an example of a property that is the intersection of two livene
 
 #### Discussion summary for Q2
 
-An example that was proposed by two groups in the discussion considers two liveness properties:
+An example that was proposed by two groups in the discussion considers two intersecting liveness properties:
 
  1) Every request gets a response from the server. 
  2) The server eventually terminates.
