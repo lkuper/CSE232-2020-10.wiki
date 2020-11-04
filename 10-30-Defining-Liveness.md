@@ -34,7 +34,7 @@ An example that was proposed by two groups in the discussion considers:
  1) Every request gets a response from the server. 
  2) The server eventually terminates.
 
-Which would not have an empty intersection, since 1) would have to include every execution with "no requests", but "no requests" is a safety property. The above can then instead be used as an example of liveness not being closed under intersection. Lindsey presented a simple example for intersecting liveness properties:
+Which would not have an empty intersection, since it would have to include every execution with "no requests", but "no requests" is a safety property. The above can then instead be used as an example of liveness not being closed under intersection. Lindsey presented a simple example for intersecting liveness properties:
 
  1) Eventually every process sets x to 0.
  2) Eventually every process sets x to 1.
