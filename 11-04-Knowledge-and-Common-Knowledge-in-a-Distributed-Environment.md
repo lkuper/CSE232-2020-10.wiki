@@ -31,16 +31,16 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 Halpern and Moses write, "Knowledge is just the dual of possibility".  What does this mean?  Discuss with your group.
 
-If we define knowledge as something being always true and possibility as something being sometimes true, then we can use one definition to define the other mathematically as follows:
-
-Every x makes P(x) true = there is no x that makes P(x) false
-There is x which makes P(x) true = not every x makes P(x) false 
-
-In other words:
-
-(! means negation)
-Knowledge = always(x) = ! sometimes(!x)
-Possibility = sometimes(x) = ! always(!x)
-
+If we define knowledge as something being always true and possibility as something being sometimes true, then we can use one definition to define the other mathematically as follows:  
+  
+Every x makes P(x) true = there is no x that makes P(x) false  
+There is x which makes P(x) true = not every x makes P(x) false   
+  
+In other words:  
+  
+(! means negation)  
+Knowledge = always(x) = ! sometimes(!x)  
+Possibility = sometimes(x) = ! always(!x)  
+  
 That means knowledge is just a dual form of possibility.
 
