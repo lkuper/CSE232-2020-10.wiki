@@ -6,7 +6,13 @@
 
 In the "muddy children" problem in this paper, when the father arrives and says, "At least one of you has mud on your head", this provides new useful information to the children, even though they all already knew that at least one of them has mud on their head!  How can this be?  What is another situation (in distributed systems or in real life) where a participant in the system can gain new knowledge by being told a fact they already know?
 
-#### Discussion summary for Q1
+The role of the father letting everyone that everyone knows provides information because it elevates the state of knowledge to common knowledge, where everyone in the system knows that everyone else in the system knows the relevant information.
+
+In terms of the paper, this goes from a state of “several someones” in the system set (children) knowing to a state of common knowledge, where everyone in the system set knows that everyone else in the system set knows.
+
+A simple distributed systems example is the following: If process 1 knows that X is 5, and process two tells the first process that X = 5, then process 1 knows that process 2 also knows that X = 5.
+
+A real life example would be in party planning, where the host of the party tells everyone who is invited to the party individually that the party is happening, and then goes on to tell the invite list (as a group) that the party is happening. Even though everyone knows about the party, the host disseminating information about the overall set of people confirms that the party is happening. 
 
 ### Q2
 
@@ -14,10 +20,24 @@ In section 3 of the paper, the authors discuss a hierarchy of notions of group k
 
 Suppose you have a distributed system where process P1 is stuck waiting for a message from process P2, P2 is stuck waiting for a message from process P3, and P3 is stuck waiting for a message from P1.  In what sense (from the hierarchy in section 3) does the group have knowledge of the fact "processes P1, P2, and P3 are deadlocked"?  What if you had a deadlock-detection mechanism by which another process in the system P4 learned of the deadlock?  What if you had a broadcast mechanism by which P4 could announce the deadlock to P1, P2, and P3?  At that point, would "processes P1, P2, and P3 are deadlocked" be common knowledge?
 
-#### Discussion summary for Q2
+1) Distributed knowledge is when all the processes know their own information but not about the others. This is the state where the processes know they are waiting on another processor for a message, or state DG φ in the paper. 
+2) The second situation is a state where someone in the subset knows the overall system state, called state SG φ in the paper. In this example, this would be the case where P4 has learned of the deadlock, and is the only process that knows.
+3) P4 has told all the processes that there is a deadlock through a broadcast message. In this state, we get to the state of EG φ formalized in the paper where everyone knows the overall information through the broadcast message from processor 4 (assuming it has been delivered).  The only problem might be that not every process is aware that other processes also know about the deadlock.
+
+4) If there is a guarantee that P4 can successfully inform every process of a deadlock and every process can know that other processes are aware of the deadlock, then we would have a common knowledge among the processes. However, in practice this common knowledge is not attainable.
+
 
 ### Q3
 
 Halpern and Moses write, "Knowledge is just the dual of possibility".  What does this mean?  Discuss with your group.
 
-#### Discussion summary for Q3
+If we define knowledge as something being always true and possibility as something being sometimes true, then we can use one definition to define the other mathematically as follows:
+
+![](https://ibb.co/9wSn9S0)
+
+In other words:
+
+![](https://ibb.co/9wSn9S0 https://ibb.co/khp9685)
+
+That means knowledge is just a dual form of possibility.
+
