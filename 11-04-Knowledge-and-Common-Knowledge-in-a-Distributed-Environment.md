@@ -33,11 +33,14 @@ Halpern and Moses write, "Knowledge is just the dual of possibility".  What does
 
 If we define knowledge as something being always true and possibility as something being sometimes true, then we can use one definition to define the other mathematically as follows:
 
-![](https://ibb.co/9wSn9S0)
+Every x makes P(x) true = there is no x that makes P(x) false
+There is x which makes P(x) true = not every x makes P(x) false 
 
 In other words:
 
-![](https://ibb.co/9wSn9S0 https://ibb.co/khp9685)
+(! means negation)
+Knowledge = always(x) = ! sometimes(!x)
+Possibility = sometimes(x) = ! always(!x)
 
 That means knowledge is just a dual form of possibility.
 
