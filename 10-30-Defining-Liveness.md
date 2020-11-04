@@ -16,9 +16,9 @@ Translate the formal definitions of safety and liveness in the paper into Englis
 "P is a safety property if and only if, for all infinite executions sigma, sigma not satisfying P implies that..."
 
 #### Discussion summary for Q1
-For the definition of a safety property, translated to English: “For every execution sigma, if sigma does not satisfy the property P, then there exists some discrete point i in the partial execution sigma sub i, when followed by any execution beta, that does not satisfy the property P.”
+For the definition of a safety property, translated to English: “P is a safety property if and only if for every execution sigma, if sigma does not satisfy the property P, then there exists some discrete point i in the partial execution sigma sub i, when followed by any execution beta, that does not satisfy the property P.”
 
-For the definition of a liveness property, translated to English: “For every partial execution alpha, there exists an execution beta following alpha that satisfies the property P.” 
+For the definition of a liveness property, translated to English: “P is a liveness property if and only ifFor every partial execution alpha, there exists an execution beta following alpha that satisfies the property P.” 
 
 
 ### Q2
