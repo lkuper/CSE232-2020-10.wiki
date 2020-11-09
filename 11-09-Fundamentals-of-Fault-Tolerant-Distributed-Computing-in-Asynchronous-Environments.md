@@ -10,6 +10,10 @@ In section 5.3 of the paper, Gärtner writes, "In practical fault-tolerant syste
 
 ### Discussion summary for Q1
 
+The paper defines the ideas of redundancy in space and redundancy in time  in the context of a state machine. A program is redundant in space if there are states that are never reached when no faults occur. Similarly, a program is said to be redundant in time if there are transitions that never happen when there are no faults. 
+Another way of looking at redundancy in space is where there exists copies of the same data. Similarly, redundancy in time can be seen as scenarios where copies of messages are needed. With this view in mind, database systems like MongoDB use replication in space since they make copies of the same data. Similarly, they perform retries, which involves making copies of the same message, thus it is safe to say that such systems use redundancy in time. 
+
+
 ### Q2
 
 In section 4 of the paper, Gärtner explains that in _nonmasking_ fault tolerance, safety properties may be violated but at least liveness properties hold.  (Contrast with masking fault tolerance, in which both safety and liveness hold, and fail-safe fault tolerance, in which only safety holds.)  Gärtner calls nonmasking fault tolerance an "ugly duckling" and writes that "application scenarios for this type of fault tolerance are not readily visible".
@@ -18,11 +22,26 @@ Suppose that masking fault tolerance is infeasible or impossible, and so nonmask
 
 ### Discussion summary for Q2
 
+Non-masking fault tolerance guarantees liveness but not safety. “Compromise on having the right data but the system has to be up at all times.” 
+In systems requiring non-masking, it is more important to be always available and send responses and thus sometimes okay if the responses might be a bit stale too.
+UDP does not ensure reliable data delivery, only does correct message delivery to each process. So, this ensures only liveness and not safety.  Eg : simple file transfer, better to send whatever possible than to stop sending completely.
+Fail-safe ensures safety but not liveness. In systems where safety is more important such as missile systems, banking and health applications.
+
+
+
 ### Q3
 
 Section 7.2 of the paper discusses how it can be difficult to determine whether a global predicate holds in a distributed system. Gärtner writes, "In fact, settings can easily be constructed in which two nodes observe the same computation but arrive at different decisions on whether a global predicate held or not."  Can you come up with such an example?  (If your group has trouble constructing an example on your own, you could try looking at the two papers Gärtner cites to support this point.)
 	
 ### Discussion summary for Q3
+
+Background information about global predicates: 
+Global predicates are constructed to encode system properties of interest in terms of state variables. Moreover, in the distributed systems, some uncertainties like communication delays and different speed of computations that cause two same processes have different results.  
+A list of examples follow from here:
+Example 0: When non idempotent messages are sent, such as x +1, if node 1 thinks x = 5, but node 2 think x = 6, then after x+1 computation, the two nodes may have different x values, so they would disagree with the global predicates what x is.
+
+Example 1:, in deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
+
 	
 ## Errata
 
