@@ -8,7 +8,7 @@ In the "muddy children" problem in this paper, when the father arrives and says,
 
 ### Discussion Summary for Q1
 
-The role of the father is letting everyone know that everyone knows that everyone knows that...(keeps repeating), which provides information elevating the state of knowledge to common knowledge, where everyone in the system knows that everyone else in the system knows that everyone knows...(keeps repeating) the relevant information.
+The role of the father is letting everyone know that everyone knows that everyone knows that...(keeps repeating), which elevates the state of knowledge to common knowledge, where everyone in the system knows that everyone else in the system knows that everyone knows...(keeps repeating) the relevant information.
 
 In terms of the paper, this goes from a state of “several someones” in the system set (children) knowing to a state of common knowledge, where everyone in the system set knows that everyone else in the system set knows.
 
