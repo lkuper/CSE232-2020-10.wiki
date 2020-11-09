@@ -14,7 +14,7 @@ In terms of the paper, this goes from a state of “several someones” in the s
 
 A simple distributed systems example is the following: If process 1 knows that X is 5, and process two tells the first process that X = 5, then process 1 knows that process 2 also knows that X = 5.
 
-A real life example would be in party planning, where the host of the party tells everyone who is invited to the party individually that the party is happening, and then goes on to tell the invite list (as a group) that the party is happening. Even though everyone knows about the party, the host disseminating information about the overall set of people confirms that the party is happening. 
+A real-life example is in party planning. The host plans a party among a group of people. The group of people knows about the party, but when the host announces the party, they obtain the information that everyone else knows about the party, too.
 
 ### Q2
 
