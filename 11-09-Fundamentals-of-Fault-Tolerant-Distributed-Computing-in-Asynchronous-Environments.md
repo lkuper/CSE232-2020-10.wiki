@@ -40,7 +40,7 @@ Global predicates are constructed to encode system properties of interest in ter
 A list of examples follow from here:
 Example 0: When non idempotent messages are sent, such as x +1, if node 1 thinks x = 5, but node 2 think x = 6, then after x+1 computation, the two nodes may have different x values, so they would disagree with the global predicates what x is.
 
-Example 1:, in deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
+Example 1: In deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
 
 	
 ## Errata
