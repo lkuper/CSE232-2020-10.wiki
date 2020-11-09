@@ -26,9 +26,8 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 
 1) Distributed knowledge is when all the processes know their own information but not about the others. This is the state where the processes know they are waiting on another processor for a message, or state DG φ in the paper. 
 2) The second situation is a state where someone in the subset knows the overall system state, called state SG φ in the paper. In this example, this would be the case where P4 has learned of the deadlock, and is the only process that knows.
-3) P4 has told all the processes that there is a deadlock through a broadcast message. In this state, we get to the state of EG φ formalized in the paper where everyone knows the overall information through the broadcast message from processor 4 (assuming it has been delivered).  The only problem might be that not every process is aware that other processes also know about the deadlock.
-
-4) If there is a guarantee that P4 can successfully inform every process of a deadlock and every process can know that other processes are aware of the deadlock, then we would have a common knowledge among the processes. However, in practice this common knowledge is not attainable.
+3) P4 has told all the processes that there is a deadlock through a broadcast message. In this state, we get to the state of EG φ formalized in the paper where everyone knows the overall information through the broadcast message from processor 4 (assuming it has been delivered), but does not know about the state of knowledge of all the other processes. 
+4) If there is a guarantee that P4 can successfully inform every process of a deadlock and every process can know that other processes have been informed of the deadlock, then we would have a common knowledge of the deadlock among the processes. However, in practice this common knowledge is not attainable.
 
 
 ### Q3
