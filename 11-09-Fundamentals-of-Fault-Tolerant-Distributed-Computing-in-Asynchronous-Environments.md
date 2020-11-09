@@ -22,10 +22,12 @@ Suppose that masking fault tolerance is infeasible or impossible, and so nonmask
 
 ### Discussion summary for Q2
 
-Non-masking fault tolerance guarantees liveness but not safety. “Compromise on having the right data but the system has to be up at all times.” 
-In systems requiring non-masking, it is more important to be always available and send responses and thus sometimes okay if the responses might be a bit stale too.
-UDP does not ensure reliable data delivery, only does correct message delivery to each process. So, this ensures only liveness and not safety.  Eg : simple file transfer, better to send whatever possible than to stop sending completely.
-Fail-safe ensures safety but not liveness. In systems where safety is more important such as missile systems, banking and health applications.
+Non-masking fault tolerance guarantees liveness but not safety. Thus, any system that prioritizes liveness over safety will opt for nonmasking over fail-safe fault tolerance.  An example of such a system is one that needs to be always available and send responses and is sometimes okay if the responses might be a bit stale. 
+
+Some examples that were discussed :  
+UDP does not ensure reliable data delivery, it only makes sure that each process receives its own messages. In a simple file transfer, it is often better to send whatever is possible than to stop sending completely in order to preserve some safety property. 
+
+Fail-safe tolerance ensures safety but not liveness.  In systems where safety is more important such as missile systems, banking and health applications, it is important to opt for fail-safe fault tolerance.
 
 
 
@@ -35,7 +37,7 @@ Section 7.2 of the paper discusses how it can be difficult to determine whether 
 	
 ### Discussion summary for Q3
 
-Global predicates are constructed to encode system properties of interest in terms of state variables. Moreover, in distributed systems, uncertainties like communication delays and different speed of computations, can cause two processes to have different results, although they observed the same computation. Although consistent cuts could be made by the different processes, they could be in different moments which could cause this difference in determining the global predicate. 
+Global predicates are predicates that apply to the global configuration of a distributed system. In distributed systems, uncertainties like communication delays and different speed of computations, can cause two processes to have different results, although they observed the same computation. Although consistent cuts could be made by the different processes, they could be in different moments which could cause this difference in determining the global predicate. 
 
 A list of examples follow from here:
 Example 1: When non idempotent messages are sent, such as x +1. If node 1 thinks x = 5, but node 2 thinks x = 6, then after x+1 computation, the two nodes may have different x values. This would result in arriving at different decisions on whether a global predicate was held or not. 
