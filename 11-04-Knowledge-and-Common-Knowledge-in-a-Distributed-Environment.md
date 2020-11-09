@@ -8,7 +8,7 @@ In the "muddy children" problem in this paper, when the father arrives and says,
 
 ### Discussion Summary for Q1
 
-The role of the father letting everyone know that everyone knows provides information because it elevates the state of knowledge to common knowledge, where everyone in the system knows that everyone else in the system knows the relevant information.
+The role of the father is letting everyone know that everyone knows that everyone knows that...(keeps repeating), which provides information elevating the state of knowledge to common knowledge, where everyone in the system knows that everyone else in the system knows that everyone knows...(keeps repeating) the relevant information.
 
 In terms of the paper, this goes from a state of “several someones” in the system set (children) knowing to a state of common knowledge, where everyone in the system set knows that everyone else in the system set knows.
 
@@ -27,7 +27,7 @@ Suppose you have a distributed system where process P1 is stuck waiting for a me
 1) Distributed knowledge is when all the processes know their own information but not about the others. This is the state where the processes know they are waiting on another processor for a message, or state DG φ in the paper. 
 2) The second situation is a state where someone in the subset knows the overall system state, called state SG φ in the paper. In this example, this would be the case where P4 has learned of the deadlock, and is the only process that knows.
 3) P4 has told all the processes that there is a deadlock through a broadcast message. In this state, we get to the state of EG φ formalized in the paper where everyone knows the overall information through the broadcast message from processor 4 (assuming it has been delivered), but does not know about the state of knowledge of all the other processes. 
-4) If there is a guarantee that P4 can successfully inform every process of a deadlock and every process can know that other processes have been informed of the deadlock, then we would have a common knowledge of the deadlock among the processes. However, in practice this common knowledge is not attainable.
+4) If there is a guarantee that P4 can successfully inform every process that every process knows that every process knows that....(keeps repeating infinitely).. that every process can know that other processes have been informed of the deadlock, then we would have a common knowledge of the deadlock among the processes. However, in practice this common knowledge is not attainable.
 
 
 ### Q3
