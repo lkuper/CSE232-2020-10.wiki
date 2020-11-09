@@ -35,12 +35,12 @@ Section 7.2 of the paper discusses how it can be difficult to determine whether 
 	
 ### Discussion summary for Q3
 
-Background information about global predicates: 
-Global predicates are constructed to encode system properties of interest in terms of state variables. Moreover, in the distributed systems, some uncertainties like communication delays and different speed of computations that cause two same processes have different results.  
-A list of examples follow from here:
-Example 0: When non idempotent messages are sent, such as x +1, if node 1 thinks x = 5, but node 2 think x = 6, then after x+1 computation, the two nodes may have different x values, so they would disagree with the global predicates what x is.
+Global predicates are constructed to encode system properties of interest in terms of state variables. Moreover, in distributed systems, uncertainties like communication delays and different speed of computations, can cause two processes to have different results, although they observed the same computation. Although consistent cuts could be made by the different processes, they could be in different moments which could cause this difference in determining the global predicate. 
 
-Example 1: In deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
+A list of examples follow from here:
+Example 1: When non idempotent messages are sent, such as x +1. If node 1 thinks x = 5, but node 2 thinks x = 6, then after x+1 computation, the two nodes may have different x values. This would result in arriving at different decisions on whether a global predicate was held or not. 
+Example 2: In deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
+
 
 	
 ## Errata
