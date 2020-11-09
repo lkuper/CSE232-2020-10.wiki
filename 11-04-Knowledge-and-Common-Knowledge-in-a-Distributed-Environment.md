@@ -47,5 +47,5 @@ In other words:
 Knowledge = always(x) = ! sometimes(!x)  
 Possibility = sometimes(x) = ! always(!x)  
   
-That means knowledge is just a dual form of possibility.
+Therefore, stating that P(x) always holds (i.e. knowledge) is equivalent to stating that there is no possible x for which P(x) does not hold (i.e. possibility). Also, stating that there is a possible x for which P(x) holds(possibility) is equivalent to stating that not always is P(x) false(i.e. knowledge). This is what Halpern and Moses mean by "Knowledge is just the dual of possibility".
 
