@@ -22,7 +22,7 @@ Suppose that masking fault tolerance is infeasible or impossible, and so nonmask
 
 ### Discussion summary for Q2
 
-Non-masking fault tolerance guarantees liveness but not safety. Thus, any system that prioritizes liveness over safety will opt for nonmasking over fail-safe fault tolerance.  An example of such a system is one that needs to be always available and send responses and is sometimes okay if the responses might be a bit stale. 
+Non-masking fault tolerance guarantees liveness but not safety. Thus, any system that prioritizes liveness over safety will opt for nonmasking over fail-safe fault tolerance. "Compromise on having the right data but the system has to be up at all times." is one of the key points for non-masking. An example of such a system is one that needs to be always available and send responses and is sometimes okay if the responses might be a bit stale. 
 
 Fail-safe tolerance ensures safety but not liveness.  In systems where safety is more important such as missile systems, banking and health applications, it is important to opt for fail-safe fault tolerance.
 
