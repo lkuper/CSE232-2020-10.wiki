@@ -1,4 +1,4 @@
-# Discussion for: Felix C. Gärtner, "Fundamentals of Fault-Tolerant Distributed Computing in Asynchronous Environments" (ACM _Computing Surveys_, 1999)
+# Discussion for Felix C. Gärtner, "Fundamentals of Fault-Tolerant Distributed Computing in Asynchronous Environments" (ACM _Computing Surveys_, 1999)
 
 ## Discussion questions
 
@@ -10,8 +10,8 @@ In section 5.3 of the paper, Gärtner writes, "In practical fault-tolerant syste
 
 ### Discussion summary for Q1
 
-The paper defines the ideas of redundancy in space and redundancy in time  in the context of a state machine. A program is redundant in space if there are states that are never reached when no faults occur. Similarly, a program is said to be redundant in time if there are transitions that never happen when there are no faults. 
-Another way of looking at redundancy in space is where there exists copies of the same data. Similarly, redundancy in time can be seen as scenarios where copies of messages are needed. With this view in mind, database systems like MongoDB use replication in space since they make copies of the same data. Similarly, they perform retries, which involves making copies of the same message, thus it is safe to say that such systems use redundancy in time. 
+The paper defines the ideas of redundancy in space and redundancy in time in the context of a state machine. A program is redundant in space if there are states that are never reached when no faults occur. Similarly, a program is said to be redundant in time if there are transitions that never happen when there are no faults. 
+Another way of looking at redundancy in space is where there exist copies of the same data. Similarly, redundancy in time can be seen as scenarios where copies of messages are needed. With this view in mind, database systems like MongoDB use replication in space since they make copies of the same data. Similarly, they perform retries, which involves making copies of the same message, thus it is safe to say that such systems use redundancy in time. 
 
 
 ### Q2
@@ -34,13 +34,16 @@ Section 7.2 of the paper discusses how it can be difficult to determine whether 
 	
 ### Discussion summary for Q3
 
-Global predicates are predicates that apply to the global configuration of a distributed system. In distributed systems, uncertainties like communication delays and different speed of computations, can cause two processes to have different results, although they observed the same computation. Although consistent cuts could be made by the different processes, they could be in different moments which could cause this difference in determining the global predicate. 
+Global predicates are predicates that apply to the global configuration of a distributed system. Thus, detecting whether a global predicate holds, requires access to the global configuration of the system. However, due to timing and delivery related challenges in distributed systems, it is possible for two different processes to observe the same computation and arrive at different conclusions for the same computation. Let us elaborate on this example with the example of deadlock detection. Consider the scenario as follows:
+We have a distributed system with three processes, P1, P2, P3.  The order of requests and responses made by these processes is shown in Figure 1. 
 
-A list of examples follow from here:
+![Figure 1](https://github.com/lkuper/CSE232-2020-10/blob/master/assets/images/fault_toleranat_abhay.jpg)
 
-Example 1: When non idempotent messages are sent, such as x +1. If node 1 thinks x = 5, but node 2 thinks x = 6, then after x+1 computation, the two nodes may have different x values. This would result in arriving at different decisions on whether a global predicate was held or not. 
+Figure 1: Example of messages and responses between the processes P1, P2, and P3. 
 
-Example 2: In deadlock detection, two processes p1 and p2, are deadlock detectors. P1 and p2 ping other processes to see if there is a deadlock. P1 and p2 can get a different answer from different processes depending on the time they send the ping request. As a result, p1 and p2 might have different results.
+Let us assume that there are two observers, O1 and O2 trying to independently detect whether P1, P2, and P3 are deadlocked. They do so by asking each process if they are waiting on a process for a response. Let us assume that both O1 and O2 ask P2 for its local state after event e2 and P3 after event e7. Thus, both processes will conclude that P2 is waiting for a response from P1, and P3 is waiting for a response from P2. Let's assume that O1 receives the state of P1 after e4 and O2 receive the state of P1 after e8. Thus, O1 will incorrectly conclude that the system is deadlocked while O2 will not. Thus, two observers observe the same computation but arrive at different conclusions about a global predicate, here whether the processes P1, P2, P3 are deadlocked. 
+
+An observation here is that a snapshot algorithm, (like the Chandy Lamport snapshot algorithm discussed in class), that tracks the state of processes as well as in flight messages, can help us reason about global predicates better. However, this holds only if the predicate evaluates a stable property. In scenarios where the property is not stable, it might no longer hold after the snapshot is taken, and before the predicate evaluation, thus making this approach infeasible.  
 
 
 
