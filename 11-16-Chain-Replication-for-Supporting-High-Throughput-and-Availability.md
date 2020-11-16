@@ -10,6 +10,13 @@ Chain replication improves on primary-backup replication by splitting the read a
 
 #### Discussion summary for Q1
 
+From the simulation, as shown in the figure below, we can see that chain replication has the highest throughput among the protocols in the area enclosed by the red box, and when update requests make up 15% of the workload, the performance surpasses the others the highest, and in practice, that is very often the mix of workload, so chain replication works quite well in practice. 
+
+![Chain Replication Simulation](https://github.com/lkuper/CSE232-2020-10/blob/master/assets/images/chain_replication.jpg)
+
+There are efforts that go into predicting workload because that helps with making decisions in choosing protocols. In the case of unpredictable workloads, there are efforts that go into predicting workloads. There are various ML algorithms that can find a pattern in the workloads and this should help design the system. For systems that mainly write requests, we may opt for primary/backup.
+
+
 ### Q2
 
 *(Contributed by [@bosdhill](https://github.com/bosdhill))*
@@ -18,11 +25,26 @@ What failure detection mechanisms can be used by the coordinator to determine wh
 
 #### Discussion summary for Q2
 
+The paper assumes that failure has been detected and then proceeds with how to handle the detected failure. We reviewed some failure detection mechanisms that could be used by the coordinator to detect failures. 
+
+One mechanism that was discussed was the **Heartbeat Mechanism**. The algorithm is briefly described below:
+
+The process/server periodically sends a message to the coordinator to show that it is alive. When time goes by, and there is no message from a process, the coordinator could determine that that process/server may be dead.
+The coordinator could also send out a message asking for periodic acknowledgment from the process/server to determine whether it is still alive. 
+
+However, the mechanism by itself isn’t completely reliable to detect failures. The process/server may be alive, but the “heartbeat” messages could be lost, or arrive much later after a timeout occurs. In this case, the coordinator could assume that the process/server died, although it was just the “heartbeat” messages that got lost. Another case could be that the process/server may be dead but the heartbeat message component is still sending messages. Therefore, perfect failure detection is impossible. It is important in a distributed system that, when we decide a process is dead, it should actually be dead. 
+
+
 ### Q3
 
 The paper says, "Our current prototype is intended primarily for use in relatively homogeneous LAN clusters."  For example, one might use chain replication for replication of data across several servers located in one data center.  How well would it work to use chain replication across the wide-area network (say, one machine in London, one in Tokyo, and one in San Francisco)?  Explain your reasoning.
 
 #### Discussion summary for Q3
+The servers in different locations will be considered a node. Since the servers are running in different locations and they may have different storage capacity, computation capabilities, access patterns, network proximity, and host reliability, we may want a different protocol that can optimize the system, and chain replication may not be the optimal option. Since the nodes are all replicas, they need to have the same amount of storage and the same power of computing which could be a challenge in non-homogeneous clusters. 
+
+Since the nodes will be located in different locations, it may not be very efficient to use chain replication since the latency will be very long. It will take a long time to query and update data in the nodes. It would also create challenges in detecting failures in the chain and replacing the failed server and transfer all the unprocessed requests between the new server and the others.
+
+
 
 ## Errata
 
