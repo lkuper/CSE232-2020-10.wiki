@@ -10,7 +10,7 @@ Chain replication improves on primary-backup replication by splitting the read a
 
 #### Discussion summary for Q1
 
-From the simulation, as shown in the figure below, we can see that chain replication has the highest throughput among the protocols in the area enclosed by the red box, and when update requests make up 15% of the workload, the performance surpasses the others the highest, and in practice, that is very often the mix of workload, so chain replication works quite well in practice. 
+From the simulation, as shown in the figure (taken from Figure 4 in the paper) below, we can see that chain replication has the highest throughput among the protocols in the area enclosed by the red box, and when update requests make up 15% of the workload, the performance surpasses the others the highest, and in practice, that is very often the mix of workload, so chain replication works quite well in practice. 
 
 ![Chain Replication Simulation](https://github.com/lkuper/CSE232-2020-10/blob/master/assets/images/chain_replication.jpg)
 
