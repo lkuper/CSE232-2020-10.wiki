@@ -14,7 +14,7 @@ From the simulation, as shown in the figure below, we can see that chain replica
 
 ![Chain Replication Simulation](https://github.com/lkuper/CSE232-2020-10/blob/master/assets/images/chain_replication.jpg)
 
-There are efforts that go into predicting workload because that helps with making decisions in choosing protocols. In the case of unpredictable workloads, there are efforts that go into predicting workloads. There are various ML algorithms that can find a pattern in the workloads and this should help design the system. For systems that mainly write requests, we may opt for primary/backup.
+There are efforts that go into predicting workload because that helps with making decisions in choosing protocols. There are various ML algorithms that can find a pattern in the workloads and this should help design the system. For systems that mainly write requests, we may opt for primary/backup.
 
 
 ### Q2
