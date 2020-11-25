@@ -36,10 +36,8 @@ Running list of typos / issues found in the paper:
 
   * ...
 
-## Small group discussion summary
+## Other
 
-### Q1
+Any interesting points or questions from the group discussion that didn't fit above:
 
-### Q2
-
-### Q3
+  * ...
