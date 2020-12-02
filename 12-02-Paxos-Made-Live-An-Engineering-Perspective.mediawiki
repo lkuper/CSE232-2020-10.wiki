@@ -12,8 +12,8 @@ In section 4, the authors use slightly different terminology from "Paxos Made Si
 
 We noticed the following differences in the terminology in both the papers, and the following table shows a mapping between the counterparts in the two papers:
 
-|Paxos Made Simple|Paxos Made Live |
-|-----------------|----------------|
+| Paxos Made Simple | Paxos Made Live |
+| ----------------- | ---------------- |
 |Proposer |Coordinator/Leader|
 |Proposal Number |Sequence Number|
 |Prepare Message |Propose|
