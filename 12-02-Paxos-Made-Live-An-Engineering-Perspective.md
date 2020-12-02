@@ -18,7 +18,6 @@ We noticed the following differences in the terminology in both the papers, and 
 | Proposal Number   | Sequence Number    |
 | Prepare Message   | Propose            |
 | Accepted Message  | Acknowledge/Commit |
-| Proposal Number   | Sequence Number    |
 
 
 ### Q2
