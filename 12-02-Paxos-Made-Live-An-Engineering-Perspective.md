@@ -26,6 +26,14 @@ Section 6.2 of the paper describes a "database consistency check" and various "i
 
 #### Discussion summary for Q3
 
+### Q4
+
+*(Inspired by questions asked by [@katelynstone13](https://github.com/katelynstone13) and several others)*
+
+Section 6.1 of the paper describes how, rather than implementing the Paxos algorithm directly in C++, the authors used their own, homegrown state machine specification language that compiles to C++.  What do you think the pros and cons of this approach are?  The authors give anecdotal evidence in support of their approach; do you find their evidence convincing?
+
+#### Discussion summary for Q4
+
 ## Errata
 
 Running list of typos / issues found in the paper:
