@@ -22,15 +22,14 @@ How can distributed processes choose a unique number for every proposal? The pap
 #### Discussion summary for Q2
 
 The mechanism used to assign a unique number for every proposal has two requirements:
-1. The knowledge of disjoint sets should be known in advance. After the start, it is impossible to communicate the knowledge through faulty systems.
-2. Proposal IDs don't have to be numbers, but they must be a “less than” operation (they must have total order).
+1. The knowledge of the mechanism used to keep the sets disjoint should be known in advance. After the start, it is impossible to communicate the knowledge through faulty systems.
+2. Given any two proposal IDs, we need to be able to compare them and see which is "bigger." Therefore, the “less-than” operation must be defined on the proposal IDs. In math terms, the proposal IDs need to be a totally ordered set.
 
 The mechanism itself can be the following:
-1. We can assign each node a unique prime number, and then the proposer can choose multiples of that prime number so that none of the proposed numbers 
-are the same.
-2. We can use the combination of process id and a local counter.
-3. We can use a predefined disjoint range of numbers from the beginning.
-4. We can use a number whose first part is the timestamp and the last part is a randomly generated number.
+1. A combination of process id and a local counter.
+2. A predefined disjoint range of numbers from the beginning.
+3. A number whose first part is the timestamp and the last part is a randomly generated number.
+
 
 
 ### Q3
@@ -46,14 +45,12 @@ So, if it's impossible to know if a majority of acceptors have accepted a propos
 
 #### Discussion summary for Q3
 
-If the learner fails to learn a decision, it can ask the proposer to issue a new proposal, and if the learner keeps failing, it must repeat the same thing. This would increase the latency because the majority has not accepted the value, so the proposer has to propose a new value again if the learner continues to fail. However, the probability of one particular process determining the majority of the processes should not be that high, so reading and writing latency should not be affected that much, hopefully.
+The learner can maintain a timeout that expires periodically and after that, it can either force a decision or query for a previous decision by putting in its own proposal. This would increase the latency of read and write operations because the new proposed value needs to be accepted by the majority of the acceptors again. 
 
+If an acceptor fails, it is assumed that the acceptor stores the last ID and value that it accepted in stable storage. For example, in the case of 3 acceptors, if one fails, then a proposer would require all acceptors to accept the proposal which is harder. Since there could be a delay in accepting the proposal the subsequent operations (of read/write) can get delayed. With a larger system having more acceptors, we can go through multiple instances of failures. The chances of a proposal being accepted can decrease with more failed machines thus increasing latency for subsequent operations. As for learners, if there isn’t a distinguished learner, then the learner depends on the majority of acceptors, and so if there isn’t a majority of acceptors up, then the learners will have to wait to learn about the chosen value.
 
-According to the paper: “Agents operate at arbitrary speed, may fail by stopping, and may restart. Since all agents may fail after a value is chosen and then restart, a solution is impossible unless some information can be remembered by an agent that has failed and restarted.”
+Until the majority of the acceptors accept the proposal, consensus will never be reached and the algorithm will keep running forever in a “dueling proposers” scenario. Thus, it might not be possible to achieve consensus in a system where the majority of the acceptors have failed. A solution to this could be to either require that consensus be reached with fewer acceptors than the original “majority,” or to have the agents wait for the failed agents to come back. However, with any solution, strong consistency will sometimes be relatively slow for clients.
 
-If a machine fails, it is assumed that the acceptor stores the last ID and value that it accepted in stable storage. In the case of 3 acceptors, if one fails, then a proposer’s proposal can’t get accepted by a majority of the acceptors. In this case, the latency of read and write operations would increase. We can go through multiple instances of failures until the proposer has enough acceptors, with each instance of failure increasing latency. As for learners, if there isn’t a distinguished learner, then the learner depends on the majority of acceptors, and so if there isn’t a majority of acceptors up, then the learners will have to wait to learn about the chosen value. 
-
-Until consensus is reached, the algorithm cannot proceed, and for the algorithm to proceed, a majority is needed. It is harder to achieve a majority with failed systems. So either the majority is reached with fewer agents, or the agents have to wait for the failed agents to come back.
 
 
 ## Errata
