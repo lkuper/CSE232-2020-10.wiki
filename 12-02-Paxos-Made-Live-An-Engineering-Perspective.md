@@ -55,6 +55,17 @@ Section 6.1 of the paper describes how, rather than implementing the Paxos algor
 
 #### Discussion summary for Q4
 
+We believe there is a tradeoff between ease of use and fault points for the approach taken by the authors. The following table compares some of the pros and cons of the DSL approach.
+
+|Pros|Cons|
+|--------------------------------------------|--------------------------------------------|
+|Concise and Modular :- The code written in the DSL will be smaller, thus easier to understand.| Introduces more possibilities for errors, as errors in the implementation might be due to the custom code.|
+|Easier to debug and make changes :- The algorithm in the DSL can be changed quickly because the nuts and bolts have been abstracted by the compiler.| Coming up with a whole new language and its compiler might be more difficult than dealing with a well established language such as C++.|
+|Reusable for other projects, for example using a simple API to simulate Paxos.|Could lose out on possible optimizations for a specific application which were abstracted away by the compiler.|
+
+
+Their reason, at least for this paper, seems convincing enough as they were able to make changes to their group membership algorithm within an hour and modify test cases within three days as well. But, there might be better optimizations which might have worked as developing a new compiler has its own tradeoffs. 
+
 ## Errata
 
 Running list of typos / issues found in the paper:
