@@ -43,9 +43,10 @@ Paxos guarantees strong consistency and it means that the data viewed after an u
 In the “Paxos Made Live” paper, the three major reported faults were due to : 
 * Operator error 
 * Memory issues 
-* Hardware failures 
+* Hardware failures
+
 These are examples of Byzantine faults, which were simply not accounted for in the original “Paxos Made Simple” paper. 
-Although the Paxos algorithm tolerates issues such as process failure, when we implement this algorithm in production-ready systems (Similar to Google‘s experience in the “Paxos Made Live” paper ), byzantine faults like disk corruption, etc. also occur which must be tackled or accounted for.
+Although the Paxos algorithm tolerates issues such as process failure, when we implement this algorithm in production-ready systems (similar to Google‘s experience in the “Paxos Made Live” paper), Byzantine faults like disk corruption, etc. also occur which must be tackled or accounted for.
 
 
 ### Q4
