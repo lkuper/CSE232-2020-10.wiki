@@ -10,7 +10,8 @@ In section 4, the authors use slightly different terminology from "Paxos Made Si
 
 #### Discussion summary for Q1
 
-We noticed the following differences in the terminology in both the papers and the following table shows a mapping between the counterparts in the two papers:
+The “Paxos Made Live” paper essentially documents converting the algorithm from “Paxos Made Simple” paper into production ready code. Consequently, the two papers cover a lot of the same material but use slightly different terminology to talk about the same concepts. Here is a mapping of some of the terms from the Paxos Made Simple paper, with their counterparts in the Paxos made Live paper:
+
 
 | Paxos Made Simple | Paxos Made Live    |
 | ----------------- | -------------------|
