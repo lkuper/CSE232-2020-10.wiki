@@ -62,6 +62,7 @@ We believe there is a tradeoff between ease of use and fault points for the appr
 |--------------------------------------------|--------------------------------------------|
 |Concise and Modular :- The code written in the DSL will be smaller, thus easier to understand.| Introduces more possibilities for errors, as errors in the implementation might be due to the custom code.|
 |Easier to debug and make changes :- The algorithm in the DSL can be changed quickly because the nuts and bolts have been abstracted by the compiler.| Coming up with a whole new language and its compiler might be more difficult than dealing with a well established language such as C++.|
+|Reusable for other projects, for example using a simple API to simulate Paxos.|
 |Gives more flexibility to developers to include specific use cases. However this also means additional hardware requirements for the developers to build and maintain.|
 
 
