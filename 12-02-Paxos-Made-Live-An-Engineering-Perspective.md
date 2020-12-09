@@ -28,7 +28,7 @@ The paper mentions at the end of section 5.2 that changing masters in networks w
 
 #### Discussion summary for Q2
 
-Once the master gets disconnected, then a new master is selected, which keeps the sequence number fixed until the old master comes back online, and at that point, the old master can increase the sequence number again and become the master again. However, if the new master uses boosting every once in a while, it can increase the sequence number, which prevents the old master from taking charge again. Therefore, the cycle of master changing should happen less frequently. The fact that we choose sequence numbers to be the smallest valid number possible allows the boosting tactic to work because it’s less likely that the lead by a competing potential master will be much larger.
+Once the master gets disconnected, a new master is selected who selects a sequence number higher than the old master's sequence number. Subsequently, if the new master uses boosting every once in a while, it can increase the sequence number, which prevents the old master from taking charge again. Therefore, the cycle of master changing should happen less frequently. The fact that we choose sequence numbers to be the smallest valid number possible allows the boosting tactic to work because it’s less likely that the lead by a competing potential master will be much larger.
 
 
 ### Q3
@@ -39,13 +39,14 @@ Section 6.2 of the paper describes a "database consistency check" and various "i
 
 #### Discussion summary for Q3
 
-Paxos guarantees strong consistency, and it means that the data viewed after an update is consistent across all replicas.
-Read  should  return  the  most  recent  write.
-Consequent  reads should return the same value,  until the next  write
-However, we must take care of the fact that Paxos does not handle byzantine faults, which comprise one of the largest classes of faults. The three major reported faults were due to : 
-Operator error 
-Memory issues and hardware failures 
-These faults were simply not accounted for in Paxos fault model. Data consistency issues in their experiment mostly happened due to external causes and not the algorithm itself. The Paxos algorithm tolerates certain kinds of faults such as process failure, however when we implement algorithms like this in production ready systems,byzantine faults like disk corruption, etc also occur which must be tackled or accounted for.
+Paxos guarantees strong consistency and it means that the data viewed after an update is consistent across all replicas.
+In the “Paxos Made Live” paper, the three major reported faults were due to : 
+* Operator error 
+* Memory issues 
+* Hardware failures 
+These are examples of Byzantine faults, which were simply not accounted for in the original “Paxos Made Simple” paper. 
+Although the Paxos algorithm tolerates issues such as process failure, when we implement this algorithm in production-ready systems (Similar to Google‘s experience in the “Paxos Made Live” paper ), byzantine faults like disk corruption, etc. also occur which must be tackled or accounted for.
+
 
 ### Q4
 
@@ -61,7 +62,7 @@ We believe there is a tradeoff between ease of use and fault points for the appr
 |--------------------------------------------|--------------------------------------------|
 |Concise and Modular :- The code written in the DSL will be smaller, thus easier to understand.| Introduces more possibilities for errors, as errors in the implementation might be due to the custom code.|
 |Easier to debug and make changes :- The algorithm in the DSL can be changed quickly because the nuts and bolts have been abstracted by the compiler.| Coming up with a whole new language and its compiler might be more difficult than dealing with a well established language such as C++.|
-|Reusable for other projects, for example using a simple API to simulate Paxos.|Could lose out on possible optimizations for a specific application which were abstracted away by the compiler.|
+|Gives more flexibility to developers to include specific use cases. However this also means additional hardware requirements for the developers to build and maintain.|
 
 
 Their reason, at least for this paper, seems convincing enough as they were able to make changes to their group membership algorithm within an hour and modify test cases within three days as well. But, there might be better optimizations which might have worked as developing a new compiler has its own tradeoffs. 
