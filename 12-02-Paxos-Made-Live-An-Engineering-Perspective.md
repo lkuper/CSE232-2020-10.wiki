@@ -10,7 +10,8 @@ In section 4, the authors use slightly different terminology from "Paxos Made Si
 
 #### Discussion summary for Q1
 
-The “Paxos Made Live” paper essentially documents converting the algorithm from “Paxos Made Simple” paper into production ready code. Consequently, the two papers cover a lot of the same material but use slightly different terminology to talk about the same concepts. Here is a mapping of some of the terms from the Paxos Made Simple paper, with their counterparts in the Paxos made Live paper:
+The “Paxos Made Live” paper essentially documents converting the algorithm from “Paxos Made Simple” paper into production-ready code. Consequently, the two papers cover a lot of the same material but use slightly different terminology to talk about the same concepts. Here is a mapping of some of the terms from the Paxos Made Simple paper, with their counterparts in the Paxos made Live paper.  :
+
 
 
 | Paxos Made Simple | Paxos Made Live    |
@@ -29,7 +30,7 @@ The paper mentions at the end of section 5.2 that changing masters in networks w
 
 #### Discussion summary for Q2
 
-Once the master gets disconnected, a new master is selected who selects a sequence number higher than the old master's sequence number. Subsequently, if the new master uses boosting every once in a while, it can increase the sequence number, which prevents the old master from taking charge again. Therefore, the cycle of master changing should happen less frequently. The fact that we choose sequence numbers to be the smallest valid number possible allows the boosting tactic to work because it’s less likely that the lead by a competing potential master will be much larger.
+Once the master gets disconnected, a new master is selected who chooses a sequence number. Boosting essentially means that instead of choosing any number the new master can choose a number higher than the old master's sequence number. This increase in the sequence number prevents the old master from taking charge again. Therefore, the cycle of master changing should happen less frequently. The “right” frequency of boosting matters since the master is essentially increasing their lead by each increment to its sequence number. The fact that we choose sequence numbers to be the smallest valid number possible allows the boosting tactic to work because it’s less likely that the lead by a competing potential master will be much larger.
 
 
 ### Q3
@@ -58,7 +59,8 @@ Section 6.1 of the paper describes how, rather than implementing the Paxos algor
 
 #### Discussion summary for Q4
 
-We believe there is a tradeoff between ease of use and fault points for the approach taken by the authors. The following table compares some of the pros and cons of the DSL approach.
+We believe there is a tradeoff between ease of development and change management vs potential failure points by added complexity for the approach taken by the authors. The following table compares some of the pros and cons of the DSL approach.
+
 
 |Pros|Cons|
 |--------------------------------------------|--------------------------------------------|
